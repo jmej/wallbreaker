@@ -130,6 +130,7 @@ function draw() {
   }
 
   // Destructible stone wall (middle of screen)
+  drawWallFloor();
   drawDestructibleWall();
 
   // Aim line (direction vector from angle)
@@ -213,6 +214,16 @@ function initStoneWall() {
     row++;
   }
   wallBottomY = wallBlocks.length ? Math.max(...wallBlocks.map(b => b.y + b.h)) : 0;
+}
+
+function drawWallFloor() {
+  if (!wallBlocks.length) return;
+  const floorY = wallBottomY + 4;
+  noStroke();
+  fill(70, 55, 45);
+  rect(0, floorY, width, 18);
+  fill(255);
+  rect(0, floorY-10, width, height-floorY);
 }
 
 function drawDestructibleWall() {
