@@ -41,7 +41,7 @@ function setup() {
   if (cloud && cloud.width > 0) {
     cloud.resize(width / 20, height / 20);
   }
-  slingshotPos = createVector(width - 80, height / 2);
+  slingshotPos = createVector(80, height / 2);
   projectile.pos = createVector(0, 0);
   projectile.vel = createVector(0, 0);
   gravity = createVector(0, 0.3);
@@ -66,10 +66,10 @@ function draw() {
   // Platform for avatar to stand on
   drawAvatarPlatform();
 
-  image(slingShotAvatar, slingshotPos.x - 15, slingshotPos.y - 25, 30, 50);
-  // Top of screen = aim up-left, bottom = aim down-left (always shooting left)
+  drawAvatar();
+  // Top of screen = aim up-right, bottom = aim down-right (shooting right)
   if (!projectile.active) {
-    aimAngle = map(mouseY, 0, height, radians(-200), radians(-45));
+    aimAngle = map(mouseY, 0, height, radians(-80), radians(80));
   }
 
   // Update projectile and check wall collision
@@ -161,6 +161,17 @@ function drawAvatarPlatform() {
   // Top edge highlight
   fill(120, 85, 50);
   rect(left, top, platformWidth, 3);
+}
+
+function drawAvatar() {
+  // Draw avatar mirrored so it faces right when on the left side
+  const w = 30;
+  const h = 50;
+  push();
+  translate(slingshotPos.x, slingshotPos.y);
+  scale(-1, 1);
+  image(slingShotAvatar, -w / 2, -h / 2, w, h);
+  pop();
 }
 
 function mousePressed() {
